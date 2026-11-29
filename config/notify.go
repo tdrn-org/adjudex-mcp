@@ -24,4 +24,16 @@ type NotifyConfig struct {
 	Timeout      config.DurationSpec `toml:"timeout"`
 	AlertPayload string              `toml:"alert_payload"`
 	AlertPrefix  string              `toml:"alert_prefix"`
+	QuoteError   QuoteErrorConfig    `toml:"quote_error"`
+}
+
+// QuoteErrorConfig configures the notification sent when quote queries start
+// failing or recover. The payload is rendered as a Go template with a leading
+// state branch (alert versus resolved) followed by one entry per error group.
+type QuoteErrorConfig struct {
+	Payload      string              `toml:"payload"`
+	Prefix       string              `toml:"prefix"`
+	PendingGrace config.DurationSpec `toml:"pending_grace"`
+	ErrorGrace   config.DurationSpec `toml:"error_grace"`
+	ListingsMax  int                 `toml:"listings_max"`
 }

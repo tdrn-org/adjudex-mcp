@@ -51,22 +51,35 @@ func newWebhookService(cfg *config.NotifyConfig) (Service, error) {
 		return nil, err
 	}
 	s := &webhookService{
-		payloadFactory: payloadFactory,
-		alertPayload:   payloadFactory.NewJSONPayload(json.RawMessage(cfg.AlertPayload), nil),
-		alertPrefix:    cfg.AlertPrefix,
+		payloadFactory:        payloadFactory,
+		alertPayload:          payloadFactory.NewJSONPayload(json.RawMessage(cfg.AlertPayload), nil),
+		alertPrefix:           cfg.AlertPrefix,
+		quoteErrorPayload:     payloadFactory.NewJSONPayload(json.RawMessage(cfg.QuoteError.Payload), nil),
+		quoteErrorPrefix:      cfg.QuoteError.Prefix,
+		quoteErrorListingsMax: cfg.QuoteError.ListingsMax,
 	}
 	return s, nil
 }
 
 type webhookService struct {
-	payloadFactory *webhook.PayloadFactory
-	alertPayload   *webhook.Payload
-	alertPrefix    string
+	payloadFactory        *webhook.PayloadFactory
+	alertPayload          *webhook.Payload
+	alertPrefix           string
+	quoteErrorPayload     *webhook.Payload
+	quoteErrorPrefix      string
+	quoteErrorListingsMax int
 }
 
 func (s *webhookService) NotifyAlert(ctx context.Context, alert *domain.Alert, quote *domain.Quote) {
 	err := s.alertPayload.Send(ctx, newAlertParams(s.alertPrefix, alert, quote))
 	if err != nil {
 		slog.Error("failed to send alert notification", slog.Any("err", err))
+	}
+}
+
+func (s *webhookService) NotifyQuoteError(ctx context.Context, alert bool, items []QuoteErrorItem) {
+	err := s.quoteErrorPayload.Send(ctx, newQuoteErrorParams(s.quoteErrorPrefix, alert, items, s.quoteErrorListingsMax))
+	if err != nil {
+		slog.Error("failed to send quote error notification", slog.Any("err", err))
 	}
 }

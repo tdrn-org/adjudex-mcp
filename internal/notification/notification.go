@@ -25,6 +25,10 @@ import (
 
 type Service interface {
 	NotifyAlert(ctx context.Context, alert *domain.Alert, quote *domain.Quote)
+	// NotifyQuoteError reports the current quote query error state. alert is
+	// true while at least one listing still fails; items then contains the
+	// failing listings plus any listing that recovered since the last report.
+	NotifyQuoteError(ctx context.Context, alert bool, items []QuoteErrorItem)
 }
 
 func NewService(cfg *config.NotifyConfig) (Service, error) {
@@ -37,5 +41,9 @@ func NewService(cfg *config.NotifyConfig) (Service, error) {
 type noopService struct{}
 
 func (*noopService) NotifyAlert(ctx context.Context, alert *domain.Alert, quote *domain.Quote) {
+	// noop service
+}
+
+func (*noopService) NotifyQuoteError(ctx context.Context, alert bool, items []QuoteErrorItem) {
 	// noop service
 }

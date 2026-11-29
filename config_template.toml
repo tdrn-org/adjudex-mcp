@@ -102,3 +102,33 @@
 [metrics]
 #enabled = false
 #path = "/metrics"
+
+# Webhook notifications (Mattermost-compatible JSON).
+[notify]
+#enabled = false
+#webhook_url = ""
+#timeout = "5s"
+#alert_payload = '''
+#{
+#"text": "{{.Prefix}}Alert: **{{.Name}}** — {{.ConditionText}} {{.Threshold}} (current {{.Value}})\nListing: {{.Instrument}} ({{.Listing}})\nMessage: {{.Message}}"
+#}
+#'''
+#alert_prefix = ""
+
+# Reported when quote queries start failing or recover. The payload is rendered
+# with .Prefix, .Alert and .Groups; each group carries .Status, .Provider,
+# .Listings and .Omitted.
+[notify.quote_error]
+#payload = '''
+#{
+#"text": "{{if .Alert}}Quote queries failing{{else}}Quote queries resolved{{end}}\n{{range .Groups}}- {{.Status}} ({{.Provider}}): {{.Listings}}{{if .Omitted}} +{{.Omitted}} more{{end}}\n{{end}}"
+#}
+#'''
+#prefix = ""
+# A pending request normally resolves within seconds; only a request that is
+# still pending after this grace period is reported.
+#pending_grace = "5m"
+# Any other quote query error is reported once it has lasted this long.
+#error_grace = "5m"
+# Listings shown per group; the remainder is summarized as an omitted count.
+#listings_max = 10

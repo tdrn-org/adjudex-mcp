@@ -60,6 +60,8 @@ type Server struct {
 	notificationService notification.Service
 	jobTicker           *jobticker.SequentialQueue
 	logger              *slog.Logger
+	quoteErrors         map[string]*quoteErrorState
+	reportedQuoteErrors map[string]*quoteErrorState
 }
 
 func StartServer(ctx context.Context, cfg *config.Config) (*Server, error) {
@@ -68,8 +70,10 @@ func StartServer(ctx context.Context, cfg *config.Config) (*Server, error) {
 	// We will reset the logger after listener has been created.
 	earlyLogger := slog.With(slog.String("server", cfg.Server.Address))
 	s := &Server{
-		cfg:    cfg,
-		logger: earlyLogger,
+		cfg:                 cfg,
+		logger:              earlyLogger,
+		quoteErrors:         make(map[string]*quoteErrorState),
+		reportedQuoteErrors: make(map[string]*quoteErrorState),
 	}
 	startFuncs := []func(context.Context, *config.Config) error{
 		s.startTracing,
@@ -315,6 +319,7 @@ func (s *Server) startJobTicker(ctx context.Context, cfg *config.Config) error {
 	deadline := 4 * schedule
 	jobs := []jobticker.JobFunc{
 		s.queryAndSaveQuotes,
+		s.evalQuoteErrors,
 		s.evalAlerts,
 		s.collectMetrics,
 	}
