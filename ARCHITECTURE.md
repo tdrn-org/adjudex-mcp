@@ -616,3 +616,43 @@ invent a second, softer form of the same information.
 - The REST route `GET /api/v1/quotes/{listing}` is untouched — it reads the store
   only and never called a provider.
 
+
+## ADR-014: Quote Error State Instead of Event Notifications
+
+**Date**: 2026-11-29
+**Status**: Accepted
+**Decision**: Quote query failures are tracked as a per-listing state map
+(`quoteErrors`) on the server and reported by comparing it against the last
+reported state (`reportedQuoteErrors`). A notification is sent on any difference
+— a new failing listing, a changed condition, or a recovery. An unchanged state
+stays silent. A stalled subscription is reported immediately, because the
+provider layer already confirmed it (the canary waits ten trading minutes); a
+pending request and any other error are reported only after a configurable grace
+period. No state is persisted.
+
+**Reason**: An event-driven notifier has to impose its own de-duplication,
+rate limiting and recovery bookkeeping. A state comparison derives all three from
+the data: a condition is reported because it is *there*, not because something
+happened. It also makes the report show the whole picture instead of one event,
+which is what a human needs to decide the next step.
+
+**Consequences**:
+- The provider layer already answers most of the questions this alert needs:
+  `ErrSubscriptionStalled` comes from the canary and is measured in *trading*
+  time, so the trading-hours gate is inherited rather than rebuilt; the condition
+  is session-wide, so it is not one problem per listing.
+- Error states are reconciled against the listings the job actually queries
+  (`reconcileQuoteErrors`). Without that, a sold position would alert forever,
+  because nothing ever reports it as recovered.
+- A change of the error condition keeps `since`: a listing that went from pending
+  to stalled has been failing continuously, and the elapsed time is the useful
+  number, not the age of the latest variant.
+- Comparing signatures rather than key sets is what makes an escalation
+  (`pending` → `stalled`) visible; a key-set comparison would call it unchanged.
+- Notifications group by status and provider and truncate the listing list, so a
+  session-wide failure reads as one line instead of one line per instrument.
+- After a restart nothing is reported as recovered, because the previous state is
+  gone. Errors that are still present are reported again — intended.
+- Not covered: a dead process cannot report its own death. Case three of the
+  original design (container gone) needs an external watchdog (Prometheus/Grafana
+  on a last-success timestamp), not a server-side alert.
