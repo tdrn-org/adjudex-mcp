@@ -41,22 +41,18 @@
 [store.sqlite]
 #file = "./adjudex.db"
 
-# --- Market data -------------------------------------------------------------
-#
-# [provider.fx]       — exchange rates for currency conversion
-# [provider.listings] — instrument lookup and quote retrieval
-#
-# Both fall back to [ "demo" ] when left unset. Order matters: the first listed
-# provider is queried first, the following ones act as fallback.
-
 [provider.fx]
-#providers = [ "frankfurter", "twelvedata" ]
-#cooldown = "10m"
+
+[[provider.fx.provider]]
+#name = "demo"
+#cooldown_ttl = "10m"
 #cache_ttl = "1h"
 
 [provider.listings]
-#providers = [ "consorsbank", "twelvedata", "alphavantage" ]
-#cooldown = "10m"
+
+[[provider.listings.provider]]
+#name = "demo"
+#cooldown_ttl = "10m"
 #listing_cache_ttl = "12h"
 #quote_cache_ttl = "5m"
 
@@ -72,7 +68,7 @@
 #skip_verify = false
 #ca_file = "root.pem"
 #secret = ""
-#include_exchanges = [ ]
+#include_exchanges = []
 #preferred_currency = ""
 #subscription_timeout = "1h"
 
@@ -85,10 +81,9 @@
 
 [provider.twelvedata]
 #api_key = ""
-#include_mics = [ ]
-#include_instrument_types = [ ]
+#include_mics = []
+#include_instrument_types = []
 
-# Cache shared by the provider pipeline (listing lookups, quotes, rates).
 [provider.cache]
 #type = "memory"
 
@@ -99,36 +94,46 @@
 #password = ""
 #db = 0
 
-[metrics]
-#enabled = false
-#path = "/metrics"
+# Preferred presentation currency of the user interface. Requests without an
+# explicit currency fall back to this value; it never changes how a value is
+# denominated at its source.
+[display]
+#currency = "USD"
 
-# Webhook notifications (Mattermost-compatible JSON).
 [notify]
 #enabled = false
 #webhook_url = ""
 #timeout = "5s"
-#alert_payload = '''
+
+[notify.alert]
+#payload = '''
 #{
 #"text": "{{.Prefix}}Alert: **{{.Name}}** — {{.ConditionText}} {{.Threshold}} (current {{.Value}})\nListing: {{.Instrument}} ({{.Listing}})\nMessage: {{.Message}}"
 #}
 #'''
-#alert_prefix = ""
+#prefix = ""
 
-# Reported when quote queries start failing or recover. The payload is rendered
-# with .Prefix, .Alert and .Groups; each group carries .Status, .Provider,
-# .Listings and .Omitted.
 [notify.quote_error]
 #payload = '''
 #{
-#"text": "{{if .Alert}}Quote queries failing{{else}}Quote queries resolved{{end}}\n{{range .Groups}}- {{.Status}} ({{.Provider}}): {{.Listings}}{{if .Omitted}} +{{.Omitted}} more{{end}}\n{{end}}"
+#"text": "{{if .Alert}}🔴 {{.Prefix}}Quote queries failing{{else}}🟢 {{.Prefix}}Quote queries resolved{{end}}\n{{range .Groups}}- {{.Status}} ({{.Provider}}): {{.Listings}}{{if .Omitted}} +{{.Omitted}} more{{end}}\n{{end}}"
 #}
 #'''
 #prefix = ""
-# A pending request normally resolves within seconds; only a request that is
-# still pending after this grace period is reported.
 #pending_grace = "5m"
-# Any other quote query error is reported once it has lasted this long.
 #error_grace = "5m"
-# Listings shown per group; the remainder is summarized as an omitted count.
 #listings_max = 10
+
+[metrics]
+#enabled = false
+#path = "/metrics"
+
+[tracing]
+#enabled = false
+#protocol = "gRPC"
+#endpoint_url = "http://localhost:4317"
+#batch_timeout = "5s"
+#export_timeout = "30s"
+
+[tracing.headers]
+#X-Scope-OrgID = ""

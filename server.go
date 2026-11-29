@@ -58,10 +58,9 @@ type Server struct {
 	metricsRecorder     *metrics.Recorder
 	marketDataProvider  *marketdata.Provider
 	notificationService notification.Service
+	quoteErrorStates    quoteErrorStates
 	jobTicker           *jobticker.SequentialQueue
 	logger              *slog.Logger
-	quoteErrors         map[string]*quoteErrorState
-	reportedQuoteErrors map[string]*quoteErrorState
 }
 
 func StartServer(ctx context.Context, cfg *config.Config) (*Server, error) {
@@ -70,10 +69,12 @@ func StartServer(ctx context.Context, cfg *config.Config) (*Server, error) {
 	// We will reset the logger after listener has been created.
 	earlyLogger := slog.With(slog.String("server", cfg.Server.Address))
 	s := &Server{
-		cfg:                 cfg,
-		logger:              earlyLogger,
-		quoteErrors:         make(map[string]*quoteErrorState),
-		reportedQuoteErrors: make(map[string]*quoteErrorState),
+		cfg: cfg,
+		quoteErrorStates: quoteErrorStates{
+			quoteErrors:         make(map[string]*quoteErrorState),
+			reportedQuoteErrors: make(map[string]*quoteErrorState),
+		},
+		logger: earlyLogger,
 	}
 	startFuncs := []func(context.Context, *config.Config) error{
 		s.startTracing,

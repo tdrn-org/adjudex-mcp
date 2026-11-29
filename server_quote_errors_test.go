@@ -57,10 +57,12 @@ func newQuoteErrorTestServer(t *testing.T, notifier *recordingNotifier) *Server 
 	cfg.Notify.QuoteError.ErrorGrace = configtoml.DurationSpec(5 * time.Minute)
 	return &Server{
 		cfg:                 cfg,
-		logger:              slog.New(slog.NewTextHandler(io.Discard, nil)),
 		notificationService: notifier,
-		quoteErrors:         make(map[string]*quoteErrorState),
-		reportedQuoteErrors: make(map[string]*quoteErrorState),
+		quoteErrorStates: quoteErrorStates{
+			quoteErrors:         make(map[string]*quoteErrorState),
+			reportedQuoteErrors: make(map[string]*quoteErrorState),
+		},
+		logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
 	}
 }
 
@@ -110,7 +112,7 @@ func TestEvalQuoteErrorsReportsChangeAndRecovery(t *testing.T) {
 	notifier := &recordingNotifier{}
 	s := newQuoteErrorTestServer(t, notifier)
 	now := time.Now()
-	s.quoteErrors["A"] = &quoteErrorState{
+	s.quoteErrorStates.quoteErrors["A"] = &quoteErrorState{
 		kind: quoteErrorStalled, since: now, name: "Alpha", provider: "consorsbank", detail: "subscription stalled",
 	}
 
@@ -136,7 +138,7 @@ func TestEvalQuoteErrorsReportsChangeAndRecovery(t *testing.T) {
 	}
 
 	// Recovery is reported once, with the listing marked resolved.
-	delete(s.quoteErrors, "A")
+	delete(s.quoteErrorStates.quoteErrors, "A")
 	if err := s.evalQuoteErrors(ctx, now, now.Add(2*time.Minute)); err != nil {
 		t.Fatalf("third evaluation: %v", err)
 	}
@@ -159,7 +161,7 @@ func TestEvalQuoteErrorsReportsEscalation(t *testing.T) {
 	notifier := &recordingNotifier{}
 	s := newQuoteErrorTestServer(t, notifier)
 	now := time.Now()
-	s.quoteErrors["A"] = &quoteErrorState{
+	s.quoteErrorStates.quoteErrors["A"] = &quoteErrorState{
 		kind: quoteErrorPending, since: now, name: "Alpha", provider: "consorsbank", detail: "request pending",
 	}
 
@@ -180,8 +182,8 @@ func TestEvalQuoteErrorsReportsEscalation(t *testing.T) {
 	}
 
 	// Escalation to stalled is reported immediately, keeping the original since.
-	s.quoteErrors["A"].kind = quoteErrorStalled
-	s.quoteErrors["A"].detail = "subscription stalled"
+	s.quoteErrorStates.quoteErrors["A"].kind = quoteErrorStalled
+	s.quoteErrorStates.quoteErrors["A"].detail = "subscription stalled"
 	if err := s.evalQuoteErrors(ctx, now, now.Add(7*time.Minute)); err != nil {
 		t.Fatalf("evaluation after escalation: %v", err)
 	}
@@ -197,15 +199,15 @@ func TestEvalQuoteErrorsReportsEscalation(t *testing.T) {
 func TestReconcileQuoteErrorsDropsUnqueriedListings(t *testing.T) {
 	s := newQuoteErrorTestServer(t, &recordingNotifier{})
 	queried := newQuoteErrorTestListing("kept")
-	s.quoteErrors[queried.ID()] = &quoteErrorState{kind: quoteErrorOther, since: time.Now()}
-	s.quoteErrors["sold-position"] = &quoteErrorState{kind: quoteErrorOther, since: time.Now()}
+	s.quoteErrorStates.quoteErrors[queried.ID()] = &quoteErrorState{kind: quoteErrorOther, since: time.Now()}
+	s.quoteErrorStates.quoteErrors["sold-position"] = &quoteErrorState{kind: quoteErrorOther, since: time.Now()}
 
 	s.reconcileQuoteErrors([]finance.Listing{queried})
 
-	if _, ok := s.quoteErrors[queried.ID()]; !ok {
+	if _, ok := s.quoteErrorStates.quoteErrors[queried.ID()]; !ok {
 		t.Error("error state of a queried listing was dropped")
 	}
-	if _, ok := s.quoteErrors["sold-position"]; ok {
+	if _, ok := s.quoteErrorStates.quoteErrors["sold-position"]; ok {
 		t.Error("error state of an unqueried listing survived reconciliation")
 	}
 }

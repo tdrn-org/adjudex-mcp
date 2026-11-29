@@ -52,8 +52,8 @@ func newWebhookService(cfg *config.NotifyConfig) (Service, error) {
 	}
 	s := &webhookService{
 		payloadFactory:        payloadFactory,
-		alertPayload:          payloadFactory.NewJSONPayload(json.RawMessage(cfg.AlertPayload), nil),
-		alertPrefix:           cfg.AlertPrefix,
+		alertPayload:          payloadFactory.NewJSONPayload(json.RawMessage(cfg.Alert.Payload), nil),
+		alertPrefix:           cfg.Alert.Prefix,
 		quoteErrorPayload:     payloadFactory.NewJSONPayload(json.RawMessage(cfg.QuoteError.Payload), nil),
 		quoteErrorPrefix:      cfg.QuoteError.Prefix,
 		quoteErrorListingsMax: cfg.QuoteError.ListingsMax,

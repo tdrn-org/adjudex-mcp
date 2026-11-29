@@ -30,12 +30,6 @@ type = "memory"
 [store.sqlite]
 file = "./adjudex.db"
 
-# Preferred presentation currency of the user interface. Requests without an
-# explicit currency fall back to this value; it never changes how a value is
-# denominated at its source.
-[display]
-currency = "EUR"
-
 [provider.fx]
 
 [[provider.fx.provider]]
@@ -89,16 +83,24 @@ address = "localhost:6379"
 password = ""
 db = 0
 
+# Preferred presentation currency of the user interface. Requests without an
+# explicit currency fall back to this value; it never changes how a value is
+# denominated at its source.
+[display]
+currency = "USD"
+
 [notify]
 enabled = false
 webhook_url = ""
 timeout = "5s"
-alert_payload = '''
+
+[notify.alert]
+payload = '''
 {
 "text": "{{.Prefix}}Alert: **{{.Name}}** — {{.ConditionText}} {{.Threshold}} (current {{.Value}})\nListing: {{.Instrument}} ({{.Listing}})\nMessage: {{.Message}}"
 }
 '''
-alert_prefix = ""
+prefix = ""
 
 [notify.quote_error]
 payload = '''

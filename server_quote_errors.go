@@ -26,6 +26,11 @@ import (
 	"github.com/tdrn-org/go-finance"
 )
 
+type quoteErrorStates struct {
+	quoteErrors         map[string]*quoteErrorState
+	reportedQuoteErrors map[string]*quoteErrorState
+}
+
 // quoteErrorKind classifies the outcome of a quote query.
 type quoteErrorKind int
 
@@ -105,10 +110,10 @@ func (s *Server) quoteErrorGrace(kind quoteErrorKind) time.Duration {
 // been failing continuously since then.
 func (s *Server) recordQuoteError(listing finance.Listing, kind quoteErrorKind, err error, now time.Time) {
 	id := listing.ID()
-	state, ok := s.quoteErrors[id]
+	state, ok := s.quoteErrorStates.quoteErrors[id]
 	if !ok {
 		state = &quoteErrorState{since: now}
-		s.quoteErrors[id] = state
+		s.quoteErrorStates.quoteErrors[id] = state
 	}
 	state.kind = kind
 	state.name = listing.InstrumentName()
@@ -121,7 +126,7 @@ func (s *Server) recordQuoteError(listing finance.Listing, kind quoteErrorKind, 
 
 // clearQuoteError forgets a listing's error state after a successful query.
 func (s *Server) clearQuoteError(listing finance.Listing) {
-	delete(s.quoteErrors, listing.ID())
+	delete(s.quoteErrorStates.quoteErrors, listing.ID())
 }
 
 // reconcileQuoteErrors drops the state of listings that are no longer queried.
@@ -132,9 +137,9 @@ func (s *Server) reconcileQuoteErrors(listings []finance.Listing) {
 	for _, listing := range listings {
 		queried[listing.ID()] = struct{}{}
 	}
-	for id := range s.quoteErrors {
+	for id := range s.quoteErrorStates.quoteErrors {
 		if _, ok := queried[id]; !ok {
-			delete(s.quoteErrors, id)
+			delete(s.quoteErrorStates.quoteErrors, id)
 		}
 	}
 }
@@ -145,19 +150,19 @@ func (s *Server) reconcileQuoteErrors(listings []finance.Listing) {
 func (s *Server) evalQuoteErrors(ctx context.Context, _, now time.Time) error {
 	s.logger.Info("evaluating quote error states...")
 
-	current := make(map[string]*quoteErrorState, len(s.quoteErrors))
-	for id, state := range s.quoteErrors {
+	current := make(map[string]*quoteErrorState, len(s.quoteErrorStates.quoteErrors))
+	for id, state := range s.quoteErrorStates.quoteErrors {
 		if now.Sub(state.since) < s.quoteErrorGrace(state.kind) {
 			continue
 		}
 		snapshot := *state
 		current[id] = &snapshot
 	}
-	if quoteErrorStatesEqual(current, s.reportedQuoteErrors) {
+	if quoteErrorStatesEqual(current, s.quoteErrorStates.reportedQuoteErrors) {
 		return nil
 	}
-	items := buildQuoteErrorItems(s.reportedQuoteErrors, current)
-	s.reportedQuoteErrors = current
+	items := buildQuoteErrorItems(s.quoteErrorStates.reportedQuoteErrors, current)
+	s.quoteErrorStates.reportedQuoteErrors = current
 	s.notificationService.NotifyQuoteError(ctx, len(current) > 0, items)
 	return nil
 }
