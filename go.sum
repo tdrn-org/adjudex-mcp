@@ -144,8 +144,8 @@ github.com/tdrn-org/go-cache v0.1.9 h1:x3ue3Rdq/3U8vMMLxwKE/dMEFtQf6+Pqx7gXbwccu
 github.com/tdrn-org/go-cache v0.1.9/go.mod h1:68NqmxBIOLxMKboVlh6GuTPkWtEqyAQbcDrd8/iqIRg=
 github.com/tdrn-org/go-conf v0.0.10 h1:wWM8MvpTYcJQJGX90N0c+tTYOawFbmbRDJwtd8zgN6c=
 github.com/tdrn-org/go-conf v0.0.10/go.mod h1:1uuv293cjQs3aCufg/JV2kwParmExbuvKY9NIDAEPL8=
-github.com/tdrn-org/go-config-toml v0.1.1 h1:LHiHB9rEEgxn4D2Tscs9+e7tHF7oAn0M3Y+SjJlqKXA=
-github.com/tdrn-org/go-config-toml v0.1.1/go.mod h1:H6dx3LJvaLWuuej7XunaVEXLBrK8Yca3xmiQvp2KgLs=
+github.com/tdrn-org/go-config-toml v0.1.2 h1:wYlQQbpV00ogFqHx7OAud7GfRcWUru3Rj7Hk+5i/+qE=
+github.com/tdrn-org/go-config-toml v0.1.2/go.mod h1:PrFLDUeQytFu5X+iDLXu7H7t3YCq20yOgHBQEObmrhc=
 github.com/tdrn-org/go-database v0.1.12 h1:LL7IkZVtbFY5dp6R+s0nnMLKi9V4w57WfAOQyNjbOzo=
 github.com/tdrn-org/go-database v0.1.12/go.mod h1:uvmD3DFrR9vBsdXpkj9pVMSxO5FVTC5cWrV2+jo1oyY=
 github.com/tdrn-org/go-diff v0.1.6 h1:BkUtmLu8wDhN3i2vTM0xf79XH8e5Fr1vhyrPpdiwaYg=
