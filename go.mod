@@ -15,7 +15,7 @@ require (
 	github.com/tdrn-org/go-diff v0.1.6
 	github.com/tdrn-org/go-finance v0.0.31
 	github.com/tdrn-org/go-httpserver v0.1.7
-	github.com/tdrn-org/go-jobticker v0.0.8
+	github.com/tdrn-org/go-jobticker v0.0.9
 	github.com/tdrn-org/go-log v0.6.4
 	github.com/tdrn-org/go-notify v0.1.2
 	github.com/tdrn-org/go-tlsconf v0.0.15

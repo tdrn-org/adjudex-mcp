@@ -154,8 +154,8 @@ github.com/tdrn-org/go-finance v0.0.31 h1:MDFdZo74P27z60tSDCQZzeR6TglmsLbn10KlwH
 github.com/tdrn-org/go-finance v0.0.31/go.mod h1:uy2eKUO1P0ql9YsvdK2Evf5pomhNIzEUXvrATRuUUpU=
 github.com/tdrn-org/go-httpserver v0.1.7 h1:h0FsOPQN3VnJ9PbAXAsR92Xx5CCEqjeLFnTAWyUpEjM=
 github.com/tdrn-org/go-httpserver v0.1.7/go.mod h1:g0ePyPycL3RfUIyD5us9oR+McSHVG1qh8GDAbwcXJRU=
-github.com/tdrn-org/go-jobticker v0.0.8 h1:cr6KkxQDiEODvzQxxZa+cGg0OJrYvC9PQ49k4XJWBj8=
-github.com/tdrn-org/go-jobticker v0.0.8/go.mod h1:iA8IaWoNeemkz8i9W6Z5KnzQh9/bx890dmjmA2TB1U8=
+github.com/tdrn-org/go-jobticker v0.0.9 h1:Q+ya31NDnBmSAPkYoqluze2ivE0bT98iqv73noFFRGU=
+github.com/tdrn-org/go-jobticker v0.0.9/go.mod h1:QuX7eDaKmPEoeQwlzmECEZgNImmLEcDaYGaQtV+08xs=
 github.com/tdrn-org/go-log v0.6.4 h1:AvpO/nizfq5O+wq6rJNocXG4HsIvsUAhgIG/MOg5LGI=
 github.com/tdrn-org/go-log v0.6.4/go.mod h1:BlnqMMnt1DwQjJZuxMy0qSffPttdv6ubcod6mgGBvzA=
 github.com/tdrn-org/go-notify v0.1.2 h1:bQkprFFyfZh4tZ0XDjBygjXPL8VxYiY1P2oMADue1G0=
