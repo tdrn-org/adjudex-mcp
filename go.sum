@@ -150,8 +150,8 @@ github.com/tdrn-org/go-database v0.1.12 h1:LL7IkZVtbFY5dp6R+s0nnMLKi9V4w57WfAOQy
 github.com/tdrn-org/go-database v0.1.12/go.mod h1:uvmD3DFrR9vBsdXpkj9pVMSxO5FVTC5cWrV2+jo1oyY=
 github.com/tdrn-org/go-diff v0.1.6 h1:BkUtmLu8wDhN3i2vTM0xf79XH8e5Fr1vhyrPpdiwaYg=
 github.com/tdrn-org/go-diff v0.1.6/go.mod h1:zJpE11Rlvvjw8Jw/QljhwAIgsyCclTO6ALF5myR+zpI=
-github.com/tdrn-org/go-finance v0.0.31 h1:MDFdZo74P27z60tSDCQZzeR6TglmsLbn10KlwHxF0rA=
-github.com/tdrn-org/go-finance v0.0.31/go.mod h1:uy2eKUO1P0ql9YsvdK2Evf5pomhNIzEUXvrATRuUUpU=
+github.com/tdrn-org/go-finance v0.0.32 h1:gHcQ5qawC1BlgJEFdPcVsYsbdZY5bJPQW3GOf8JPsqE=
+github.com/tdrn-org/go-finance v0.0.32/go.mod h1:CvIvnKe8d73GCr2Scy9sFebPgI04f2136jvQzlasgw0=
 github.com/tdrn-org/go-httpserver v0.1.7 h1:h0FsOPQN3VnJ9PbAXAsR92Xx5CCEqjeLFnTAWyUpEjM=
 github.com/tdrn-org/go-httpserver v0.1.7/go.mod h1:g0ePyPycL3RfUIyD5us9oR+McSHVG1qh8GDAbwcXJRU=
 github.com/tdrn-org/go-jobticker v0.0.9 h1:Q+ya31NDnBmSAPkYoqluze2ivE0bT98iqv73noFFRGU=
