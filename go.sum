@@ -158,8 +158,8 @@ github.com/tdrn-org/go-jobticker v0.0.9 h1:Q+ya31NDnBmSAPkYoqluze2ivE0bT98iqv73n
 github.com/tdrn-org/go-jobticker v0.0.9/go.mod h1:QuX7eDaKmPEoeQwlzmECEZgNImmLEcDaYGaQtV+08xs=
 github.com/tdrn-org/go-log v0.6.4 h1:AvpO/nizfq5O+wq6rJNocXG4HsIvsUAhgIG/MOg5LGI=
 github.com/tdrn-org/go-log v0.6.4/go.mod h1:BlnqMMnt1DwQjJZuxMy0qSffPttdv6ubcod6mgGBvzA=
-github.com/tdrn-org/go-notify v0.1.2 h1:bQkprFFyfZh4tZ0XDjBygjXPL8VxYiY1P2oMADue1G0=
-github.com/tdrn-org/go-notify v0.1.2/go.mod h1:woDHQhdjM3hIdibJsSGRJsydUICVRcabKYBxOgM70mA=
+github.com/tdrn-org/go-notify v0.1.3 h1:bgNs46+H5sIUd/kiGwHsx6Doag8FzlyGzEQU3Omlz1o=
+github.com/tdrn-org/go-notify v0.1.3/go.mod h1:hAWNCjZiYo/jqUvtYyL84pk/K/5f7niemtUluIy/eGM=
 github.com/tdrn-org/go-tlsconf v0.0.15 h1:VscbpWYkvVY8fJf3ncGgFRRAmRQWTL1Uxr5JP9zRz2U=
 github.com/tdrn-org/go-tlsconf v0.0.15/go.mod h1:1iL49P7ov0OfD08T4rgL3BJ7Zw3UZRNK45PcWa26SgE=
 github.com/tdrn-org/go-trace v0.0.2 h1:Kt8/SKARPZxBQgB6C1QkDWT1R9+pvDE9+oQ+1v9xbsc=
