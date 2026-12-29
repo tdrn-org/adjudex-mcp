@@ -16,7 +16,7 @@ require (
 	github.com/tdrn-org/go-finance v0.0.32
 	github.com/tdrn-org/go-httpserver v0.1.7
 	github.com/tdrn-org/go-jobticker v0.0.9
-	github.com/tdrn-org/go-log v0.6.4
+	github.com/tdrn-org/go-log v0.6.5
 	github.com/tdrn-org/go-notify v0.1.3
 	github.com/tdrn-org/go-tlsconf v0.0.15
 	github.com/tdrn-org/go-trace v0.0.2
@@ -84,7 +84,7 @@ require (
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.16.0 // indirect
 	golang.org/x/tools v0.53.0 // indirect
